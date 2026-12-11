@@ -25,82 +25,37 @@ KUBERNETES-TROUBLESHOOTING/
 
 ## Troubleshooting index
 
-### Part 1 --- Cluster access, scheduling & workload startup
+### Part 1 — Cluster access, scheduling & workload startup
 
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-                           No. Topic                   File
-  ---------------------------- ----------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------
-                             1 Unable to connect to    [01-unable-to-connect-to-the-cluster.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/01-unable-to-connect-to-the-cluster.md)
-                               the cluster             
+| No. | Topic | File |
+|---:|---|---|
+| 1 | Unable to connect to the cluster | [01-unable-to-connect-to-the-cluster.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/01-unable-to-connect-to-the-cluster.md) |
+| 2 | Pod stuck in Pending state | [02-pod-stuck-in-pending-state.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/02-pod-stuck-in-pending-state.md) |
+| 3 | Insufficient resources to schedule pod | [03-insufficient-resources-to-schedule-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/03-insufficient-resources-to-schedule-pod.md) |
+| 4 | ImagePullBackOff / ErrImagePull | [04-imagepullbackoff-errimagepull.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/04-imagepullbackoff-errimagepull.md) |
+| 5 | CrashLoopBackOff | [05-crashloopbackoff.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/05-crashloopbackoff.md) |
+| 6 | Unauthorized access / Forbidden | [06-unauthorized-access-forbidden.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/06-unauthorized-access-forbidden.md) |
+| 7 | ConfigMap not updating in the pod | [07-configmap-not-updating-in-the-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/07-configmap-not-updating-in-the-pod.md) |
+| 8 | Service not reachable | [08-service-not-reachable.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/08-service-not-reachable.md) |
+| 9 | Node not Ready | [09-node-not-ready.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/09-node-not-ready.md) |
+| 10 | PersistentVolumeClaim (PVC) Pending | [10-persistentvolumeclaim-pvc-pending.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/10-persistentvolumeclaim-pvc-pending.md) |
+| 11 | VolumeMounts not working in pod | [11-volumemounts-not-working-in-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/11-volumemounts-not-working-in-pod.md) |
+| 12 | Pod Security Policy (PSP) blocking pod | [12-pod-security-policy-psp-blocking-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/12-pod-security-policy-psp-blocking-pod.md) |
+| 13 | ServiceAccount permissions / RBAC failure | [13-serviceaccount-permissions-rbac-failure.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/13-serviceaccount-permissions-rbac-failure.md) |
+| 14 | NodeSelector not working | [14-nodeselector-not-working.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/14-nodeselector-not-working.md) |
 
-                             2 Pod stuck in Pending    [02-pod-stuck-in-pending-state.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/02-pod-stuck-in-pending-state.md)
-                               state                   
+### Part 2 — Networking, Ingress, scaling & controllers
 
-                             3 Insufficient resources  [03-insufficient-resources-to-schedule-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/03-insufficient-resources-to-schedule-pod.md)
-                               to schedule pod         
-
-                             4 ImagePullBackOff /      [04-imagepullbackoff-errimagepull.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/04-imagepullbackoff-errimagepull.md)
-                               ErrImagePull            
-
-                             5 CrashLoopBackOff        [05-crashloopbackoff.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/05-crashloopbackoff.md)
-
-                             6 Unauthorized access /   [06-unauthorized-access-forbidden.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/06-unauthorized-access-forbidden.md)
-                               Forbidden               
-
-                             7 ConfigMap not updating  [07-configmap-not-updating-in-the-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/07-configmap-not-updating-in-the-pod.md)
-                               in the pod              
-
-                             8 Service not reachable   [08-service-not-reachable.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/08-service-not-reachable.md)
-
-                             9 Node not Ready          [09-node-not-ready.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/09-node-not-ready.md)
-
-                            10 PersistentVolumeClaim   [10-persistentvolumeclaim-pvc-pending.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/10-persistentvolumeclaim-pvc-pending.md)
-                               (PVC) Pending           
-
-                            11 VolumeMounts not        [11-volumemounts-not-working-in-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/11-volumemounts-not-working-in-pod.md)
-                               working in pod          
-
-                            12 Pod Security Policy     [12-pod-security-policy-psp-blocking-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/12-pod-security-policy-psp-blocking-pod.md)
-                               (PSP) blocking pod      
-
-                            13 ServiceAccount          [13-serviceaccount-permissions-rbac-failure.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/13-serviceaccount-permissions-rbac-failure.md)
-                               permissions / RBAC      
-                               failure                 
-
-                            14 NodeSelector not        [14-nodeselector-not-working.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/14-nodeselector-not-working.md)
-                               working                 
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-### Part 2 --- Networking, Ingress, scaling & controllers
-
-  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-                           No. Topic                 File
-  ---------------------------- --------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-                            15 Ingress not routing   [15-ingress-not-routing-traffic.md](Part-2-Networking-Ingress-Scaling-and-Controllers/15-ingress-not-routing-traffic.md)
-                               traffic               
-
-                            16 Unable to scale       [16-unable-to-scale-deployment.md](Part-2-Networking-Ingress-Scaling-and-Controllers/16-unable-to-scale-deployment.md)
-                               deployment            
-
-                            17 Custom Resource       [17-custom-resource-definition-crd-not-creating-resources.md](Part-2-Networking-Ingress-Scaling-and-Controllers/17-custom-resource-definition-crd-not-creating-resources.md)
-                               Definition (CRD) not  
-                               creating resources    
-
-                            18 Pod stuck in          [18-pod-stuck-in-terminating-state.md](Part-2-Networking-Ingress-Scaling-and-Controllers/18-pod-stuck-in-terminating-state.md)
-                               Terminating state     
-
-                            19 Resource quota        [19-resource-quota-exceeded.md](Part-2-Networking-Ingress-Scaling-and-Controllers/19-resource-quota-exceeded.md)
-                               exceeded              
-
-                            20 Rolling update stuck  [20-rolling-update-stuck-or-not-progressing.md](Part-2-Networking-Ingress-Scaling-and-Controllers/20-rolling-update-stuck-or-not-progressing.md)
-                               or not progressing    
-
-                            21 Node draining or      [21-node-draining-or-cordoning-problem.md](Part-2-Networking-Ingress-Scaling-and-Controllers/21-node-draining-or-cordoning-problem.md)
-                               cordoning problem     
-
-                            22 Resource creation     [22-resource-creation-timeout.md](Part-2-Networking-Ingress-Scaling-and-Controllers/22-resource-creation-timeout.md)
-                               timeout               
-  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| No. | Topic | File |
+|---:|---|---|
+| 15 | Ingress not routing traffic | [15-ingress-not-routing-traffic.md](Part-2-Networking-Ingress-Scaling-and-Controllers/15-ingress-not-routing-traffic.md) |
+| 16 | Unable to scale deployment | [16-unable-to-scale-deployment.md](Part-2-Networking-Ingress-Scaling-and-Controllers/16-unable-to-scale-deployment.md) |
+| 17 | Custom Resource Definition (CRD) not creating resources | [17-custom-resource-definition-crd-not-creating-resources.md](Part-2-Networking-Ingress-Scaling-and-Controllers/17-custom-resource-definition-crd-not-creating-resources.md) |
+| 18 | Pod stuck in Terminating state | [18-pod-stuck-in-terminating-state.md](Part-2-Networking-Ingress-Scaling-and-Controllers/18-pod-stuck-in-terminating-state.md) |
+| 19 | Resource quota exceeded | [19-resource-quota-exceeded.md](Part-2-Networking-Ingress-Scaling-and-Controllers/19-resource-quota-exceeded.md) |
+| 20 | Rolling update stuck or not progressing | [20-rolling-update-stuck-or-not-progressing.md](Part-2-Networking-Ingress-Scaling-and-Controllers/20-rolling-update-stuck-or-not-progressing.md) |
+| 21 | Node draining or cordoning problem | [21-node-draining-or-cordoning-problem.md](Part-2-Networking-Ingress-Scaling-and-Controllers/21-node-draining-or-cordoning-problem.md) |
+| 22 | Resource creation timeout | [22-resource-creation-timeout.md](Part-2-Networking-Ingress-Scaling-and-Controllers/22-resource-creation-timeout.md) |
 
 ## Standard format used in every troubleshooting file
 
