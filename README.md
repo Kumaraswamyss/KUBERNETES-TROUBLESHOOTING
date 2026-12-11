@@ -128,6 +128,14 @@ kubectl top pods -A
 > API. A failure of `kubectl top` alone does not prove that the cluster
 > is unhealthy.
 
+## Part 3 --- kubectl Cheat Sheet
+
+Quick-reference commands for current Kubernetes operations, based on the
+official kubectl reference.
+
+[Open the kubectl Cheat Sheet](Part-3-Kubectl-Cheat-Sheet/README.md)
+
+
 ### Part 4 --- Production-level Kubernetes interview questions & answers
 
 Production-oriented interview preparation with real-world scenarios,
@@ -156,9 +164,4 @@ require cluster-specific permissions, names, and adjustments. Always
 follow your organization's change-management and production-access
 procedures.
 
-## Part 3 --- kubectl Cheat Sheet
 
-Quick-reference commands for current Kubernetes operations, based on the
-official kubectl reference.
-
-[Open the kubectl Cheat Sheet](Part-3-Kubectl-Cheat-Sheet/README.md)
