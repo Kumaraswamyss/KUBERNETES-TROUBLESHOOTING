@@ -1,103 +1,164 @@
-# Part 4 --- Production-Level Kubernetes Interview Questions & Answers
+# Kubernetes Troubleshooting
 
-Production-focused interview preparation for DevOps, SRE, Platform
-Engineering, and Kubernetes Administrator roles. This section builds on
-the uploaded 36-page **Kubernetes Interview Questions** document:
-scaling, kube-proxy, HA, node failures, Ingress/Services, headless
-Services, init containers, monitoring, GitOps, security/RBAC, node
-maintenance, DaemonSets, ConfigMaps/Secrets, Operators, scheduling,
-OOMKilled, probes, upgrades, namespaces, and taints/tolerations.
+A practical, command-focused Kubernetes troubleshooting reference for
+DevOps, SRE, Kubernetes administrators, and interview preparation.
 
-## Version baseline --- 11 December 2026
-
--   Latest patch: **Kubernetes v1.37.4**
--   Other actively maintained branches: **v1.36.8** and **v1.35.12**
--   If your kubeadm lab is on v1.35, keep it aligned to the v1.35 docs
-    and verify CNI/CSI/add-on compatibility before upgrades.
--   `kubectl` should be within one minor version (older or newer) of
-    kube-apiserver, subject to the official version-skew policy.
--   Version status changes; verify the official release page before
-    planning production changes.
+Each issue is maintained as a separate Markdown file so it can be
+searched, reviewed, and updated independently.
 
 ## Repository structure
 
 ``` text
-Part-4-Production-Level-Kubernetes-Interview-QA/
+KUBERNETES-TROUBLESHOOTING/
 ├── README.md
-├── 01-architecture-availability-and-workloads.md
-├── 02-scheduling-scaling-and-capacity.md
-├── 03-networking-and-platform-traffic.md
-├── 04-storage-security-and-disaster-recovery.md
-├── 05-observability-gitops-and-upgrades.md
-└── 06-real-world-production-scenarios.md
+├── CONTRIBUTING.md
+├── Part-1-Cluster-Access-Scheduling-and-Workload-Startup/
+│   ├── 01-unable-to-connect-to-the-cluster.md
+│   ├── 02-pod-stuck-in-pending-state.md
+│   ├── ...
+│   └── 14-nodeselector-not-working.md
+└── Part-2-Networking-Ingress-Scaling-and-Controllers/
+    ├── 15-ingress-not-routing-traffic.md
+    ├── ...
+    └── 22-resource-creation-timeout.md
 ```
 
-## Question index
+## Troubleshooting index
 
-  -----------------------------------------------------------------------------------------------
-  File                                                        Topics
-  ----------------------------------------------------------- -----------------------------------
-  [01 --- Architecture, availability &                        Control plane, etcd, HA, node
-  workloads](01-architecture-availability-and-workloads.md)   failure, controllers, probes,
-                                                              Operators
+### Part 1 --- Cluster access, scheduling & workload startup
 
-  [02 --- Scheduling, scaling &                               HPA/VPA/KEDA, requests/limits, QoS,
-  capacity](02-scheduling-scaling-and-capacity.md)            OOM, affinity, taints, PDB
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                           No. Topic                   File
+  ---------------------------- ----------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------
+                             1 Unable to connect to    [01-unable-to-connect-to-the-cluster.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/01-unable-to-connect-to-the-cluster.md)
+                               the cluster             
 
-  [03 --- Networking & platform                               CNI, Services, DNS, Ingress,
-  traffic](03-networking-and-platform-traffic.md)             Gateway API, NetworkPolicy, eBPF,
-                                                              mesh
+                             2 Pod stuck in Pending    [02-pod-stuck-in-pending-state.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/02-pod-stuck-in-pending-state.md)
+                               state                   
 
-  [04 --- Storage, security &                                 PV/PVC/CSI, StatefulSets, Secrets,
-  DR](04-storage-security-and-disaster-recovery.md)           RBAC, PSA, image supply chain,
-                                                              backups
+                             3 Insufficient resources  [03-insufficient-resources-to-schedule-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/03-insufficient-resources-to-schedule-pod.md)
+                               to schedule pod         
 
-  [05 --- Observability, GitOps &                             Metrics/logs/traces, SLO,
-  upgrades](05-observability-gitops-and-upgrades.md)          incidents, Argo CD, delivery,
-                                                              upgrades
+                             4 ImagePullBackOff /      [04-imagepullbackoff-errimagepull.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/04-imagepullbackoff-errimagepull.md)
+                               ErrImagePull            
 
-  [06 --- Real-world production                               Incident response, rollout
-  scenarios](06-real-world-production-scenarios.md)           failures, DNS, capacity, AZ
-                                                              failure, production design
-  -----------------------------------------------------------------------------------------------
+                             5 CrashLoopBackOff        [05-crashloopbackoff.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/05-crashloopbackoff.md)
 
-## How to answer at interview level
+                             6 Unauthorized access /   [06-unauthorized-access-forbidden.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/06-unauthorized-access-forbidden.md)
+                               Forbidden               
 
-For every scenario, use: **impact → scope → evidence → mitigation → root
-cause → prevention**. State what you would inspect first, the commands
-you would run, how you would reduce customer impact safely, and how you
-would verify recovery. Do not claim hands-on production experience for
-work you have only done in a lab.
+                             7 ConfigMap not updating  [07-configmap-not-updating-in-the-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/07-configmap-not-updating-in-the-pod.md)
+                               in the pod              
 
-## Important corrections and production add-ons to the source document
+                             8 Service not reachable   [08-service-not-reachable.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/08-service-not-reachable.md)
 
-The uploaded document provides useful foundational topics, but some
-short answers need production context: - A liveness probe does not
-guarantee a Pod is always available. Use a controller, multiple
-replicas, readiness, capacity, PDBs, and failure-domain distribution. -
-A worker-node failure does not automatically mean DNS fails. Investigate
-CoreDNS, CNI, node networking, policy, and Service routing
-independently. - Failover does not have a universal fixed 1--7 minute
-guarantee; detection, tolerations, eviction, controllers, PDBs, and
-storage detach affect recovery. - Kubernetes Secrets are base64-encoded
-in API representation; base64 is not encryption. - kube-proxy is common
-but not mandatory in all architectures; some eBPF-based dataplanes
-implement Service routing without it. - Ingress/Gateway resources
-require a functioning controller implementation; creating the object
-alone does not route traffic.
+                             9 Node not Ready          [09-node-not-ready.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/09-node-not-ready.md)
 
-## Official references
+                            10 PersistentVolumeClaim   [10-persistentvolumeclaim-pvc-pending.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/10-persistentvolumeclaim-pvc-pending.md)
+                               (PVC) Pending           
 
--   [Kubernetes Releases](https://kubernetes.io/releases/)
--   [Kubernetes v1.37 release
-    series](https://kubernetes.io/releases/1.37/)
--   [Kubernetes v1.36 release
-    series](https://kubernetes.io/releases/1.36/)
--   [Kubernetes v1.35 release
-    series](https://kubernetes.io/releases/1.35/)
--   [Version Skew
-    Policy](https://kubernetes.io/releases/version-skew-policy/)
--   [Kubernetes Concepts](https://kubernetes.io/docs/concepts/)
--   [Gateway API](https://gateway-api.sigs.k8s.io/)
--   [Kubernetes Security](https://kubernetes.io/docs/concepts/security/)
--   [Velero documentation](https://velero.io/docs/)
+                            11 VolumeMounts not        [11-volumemounts-not-working-in-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/11-volumemounts-not-working-in-pod.md)
+                               working in pod          
+
+                            12 Pod Security Policy     [12-pod-security-policy-psp-blocking-pod.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/12-pod-security-policy-psp-blocking-pod.md)
+                               (PSP) blocking pod      
+
+                            13 ServiceAccount          [13-serviceaccount-permissions-rbac-failure.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/13-serviceaccount-permissions-rbac-failure.md)
+                               permissions / RBAC      
+                               failure                 
+
+                            14 NodeSelector not        [14-nodeselector-not-working.md](Part-1-Cluster-Access-Scheduling-and-Workload-Startup/14-nodeselector-not-working.md)
+                               working                 
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### Part 2 --- Networking, Ingress, scaling & controllers
+
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                           No. Topic                 File
+  ---------------------------- --------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                            15 Ingress not routing   [15-ingress-not-routing-traffic.md](Part-2-Networking-Ingress-Scaling-and-Controllers/15-ingress-not-routing-traffic.md)
+                               traffic               
+
+                            16 Unable to scale       [16-unable-to-scale-deployment.md](Part-2-Networking-Ingress-Scaling-and-Controllers/16-unable-to-scale-deployment.md)
+                               deployment            
+
+                            17 Custom Resource       [17-custom-resource-definition-crd-not-creating-resources.md](Part-2-Networking-Ingress-Scaling-and-Controllers/17-custom-resource-definition-crd-not-creating-resources.md)
+                               Definition (CRD) not  
+                               creating resources    
+
+                            18 Pod stuck in          [18-pod-stuck-in-terminating-state.md](Part-2-Networking-Ingress-Scaling-and-Controllers/18-pod-stuck-in-terminating-state.md)
+                               Terminating state     
+
+                            19 Resource quota        [19-resource-quota-exceeded.md](Part-2-Networking-Ingress-Scaling-and-Controllers/19-resource-quota-exceeded.md)
+                               exceeded              
+
+                            20 Rolling update stuck  [20-rolling-update-stuck-or-not-progressing.md](Part-2-Networking-Ingress-Scaling-and-Controllers/20-rolling-update-stuck-or-not-progressing.md)
+                               or not progressing    
+
+                            21 Node draining or      [21-node-draining-or-cordoning-problem.md](Part-2-Networking-Ingress-Scaling-and-Controllers/21-node-draining-or-cordoning-problem.md)
+                               cordoning problem     
+
+                            22 Resource creation     [22-resource-creation-timeout.md](Part-2-Networking-Ingress-Scaling-and-Controllers/22-resource-creation-timeout.md)
+                               timeout               
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Standard format used in every troubleshooting file
+
+1.  **What it means** --- short explanation of the symptom.
+2.  **Troubleshooting** --- investigation steps in a practical order.
+3.  **Example commands** --- `kubectl` and, where appropriate, Linux
+    commands.
+4.  **Important notes / practical add-ons** --- production
+    considerations and common pitfalls.
+
+## Recommended troubleshooting workflow
+
+``` bash
+kubectl config current-context
+kubectl cluster-info
+kubectl get nodes -o wide
+kubectl get pods -A -o wide
+kubectl get events -A --sort-by=.metadata.creationTimestamp
+kubectl get deployments,services,ingress -A
+kubectl top nodes
+kubectl top pods -A
+```
+
+> Note: `kubectl top` requires Metrics Server or a compatible metrics
+> API. A failure of `kubectl top` alone does not prove that the cluster
+> is unhealthy.
+
+### Part 4 --- Production-level Kubernetes interview questions & answers
+
+Production-oriented interview preparation with real-world scenarios,
+investigation commands, operational trade-offs, and current platform
+engineering topics.
+
+[Open Part 4 --- Production-Level Kubernetes Interview
+Q&A](Part-4-Production-Level-Kubernetes-Interview-QA/README.md)
+
+## How to use
+
+-   Open the relevant error file and follow the investigation steps in
+    order.
+-   Replace placeholders such as `<namespace>`, `<pod-name>`, and
+    `<node-name>` before running commands.
+-   Confirm the active Kubernetes context before making changes.
+-   Prefer the smallest safe correction and verify recovery after each
+    change.
+-   Treat force deletion, storage deletion, and security-policy changes
+    as potentially disruptive operations.
+
+## Scope
+
+This repository is a learning and operational reference. Commands may
+require cluster-specific permissions, names, and adjustments. Always
+follow your organization's change-management and production-access
+procedures.
+
+## Part 3 --- kubectl Cheat Sheet
+
+Quick-reference commands for current Kubernetes operations, based on the
+official kubectl reference.
+
+[Open the kubectl Cheat Sheet](Part-3-Kubectl-Cheat-Sheet/README.md)
